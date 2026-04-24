@@ -1,5 +1,5 @@
 # DisasterMatch — Smart Relief Allocation System
-### Hackathon Project | Flask + Gemma (HuggingFace) + Hybrid Matching Engine
+### Hackathon Project | Flask + Gemma (HuggingFace) + ReliefWeb + Hybrid Matching Engine
 
 ---
 
@@ -7,10 +7,11 @@
 
 ```
 disaster_relief/
-├── app.py                    ← Flask backend + matching engine
+├── app.py                    ← Flask backend, API, matching engine & DB logic
 ├── requirements.txt
+├── disaster_db.sqlite        ← SQLite database for historical logging
 ├── templates/
-│   └── index.html            ← Full UI (upload + dashboard)
+│   └── index.html            ← Full UI (upload, dynamic UI, charts, and dashboard)
 ├── data/
 │   ├── volunteers_sample.csv
 │   └── tasks_sample.csv
@@ -53,22 +54,16 @@ http://localhost:5000
 
 ---
 
-## 📊 CSV Format
+## 🌟 Key Features
 
-### volunteers.csv
-| Column       | Description                         | Example          |
-|--------------|-------------------------------------|------------------|
-| name         | Volunteer full name                 | Alice Chen       |
-| skills       | Comma-separated skills              | doctor, nurse    |
-| availability | yes / no                            | yes              |
-
-### tasks.csv
-| Column          | Description                    | Example          |
-|-----------------|--------------------------------|------------------|
-| task_name       | Name of the task               | Emergency Surgery|
-| required_skills | Comma-separated skills needed  | doctor, surgeon  |
-| priority        | critical / high / medium / low | critical         |
-| location        | Where the task is              | City Hospital    |
+1. **Live Data Integration**: Directly pulls active worldwide disasters from the **UN ReliefWeb API** in real-time.
+2. **Hybrid AI Engine**: 
+   - A fast rule-based greedy algorithm scores and assigns volunteers to tasks based on skill overlap and priority.
+   - **Google Gemma 2B (LLM)** normalizes messy skill inputs and generates human-readable explanations for why matches were made (Explainable AI).
+3. **NLP Manual Entry**: A robust natural-language parser allows users to type queries like "Flood in Chennai" and automatically triggers the allocation process.
+4. **Persistent Logging**: A built-in **SQLite** database stores all historical allocations.
+5. **Live Analytics**: A gorgeous, real-time dashboard powered by **Chart.js** displaying visual charts of allocations by priority and disaster type.
+6. **Resilience**: Features offline CSV fallback modes if the ReliefWeb API or HuggingFace endpoints go down, guaranteeing the demo never breaks.
 
 ---
 
@@ -91,34 +86,27 @@ Score = (Skill Overlap × 5) + (Priority Weight × 2) + Availability
 
 ---
 
-## 🤖 AI Layer (Gemma via HuggingFace)
-
-Two uses of AI:
-1. **Skill Normalization** — unknown skills are classified by Gemma
-2. **Match Explanation** — one-sentence human-readable reason for each match
-
-Fallback: if API is down/slow, a rule-based explanation is shown instead. Demo never breaks.
-
----
-
 ## 🏆 Demo Script (For Judges)
 
 > "We built a hybrid resource allocation system for disaster relief coordination."
 
-> "The core is a rule-based greedy matching engine that assigns volunteers to tasks by priority, skill overlap, and availability."
+> "Instead of static data, our platform pulls active, real-time disasters globally using the UN OCHA ReliefWeb API."
 
-> "On top of that, we layered Gemma AI for two things: normalizing unusual skill descriptions, and generating human-readable explanations for every match — improving trust and transparency."
+> "Our core is a rule-based matching engine that assigns human volunteers to these live disasters based on priority, skill overlap, and availability. All successful assignments are permanently logged into an SQLite database, which powers the live Chart.js analytics you see on our dashboard."
 
-> "The system degrades gracefully — if the AI API is unavailable, the core allocation still works perfectly."
+> "To make the system truly intelligent, we layered Google's Gemma LLM on top. It acts as an Explainable AI, generating a human-readable sentence for every match to build trust with coordinators. It also normalizes messy volunteer skill inputs (like understanding that 'mountain climbing' equals 'rescue')."
+
+> "Finally, the system is bulletproof for the real world — if the APIs go down, it seamlessly falls back to offline CSV uploads and rule-based explanations, ensuring operations never stop."
 
 ---
 
 ## 🚀 Tech Stack
 
-- **Backend**: Python + Flask
+- **Backend**: Python, Flask, SQLite3
 - **AI**: Google Gemma 2B via HuggingFace Inference API
-- **Frontend**: Vanilla HTML/CSS/JS (zero dependencies)
-- **Data**: Pandas CSV processing
+- **External API**: UN OCHA ReliefWeb
+- **Frontend**: Vanilla HTML/CSS/JS with Particle canvas backgrounds and dynamic gradients
+- **Data & Viz**: Pandas, Chart.js
 
 ---
 
