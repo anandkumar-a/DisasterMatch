@@ -86,7 +86,7 @@ Score = (Skill Overlap × 5) + (Priority Weight × 2) + Availability
 
 ---
 
-## 🏆 Demo Script (For Judges)
+## 🏆 Demo Script 
 
 > "We built a hybrid resource allocation system for disaster relief coordination."
 
@@ -109,10 +109,3 @@ Score = (Skill Overlap × 5) + (Priority Weight × 2) + Availability
 - **Data & Viz**: Pandas, Chart.js
 
 ---
-
-## ⚠️ Hackathon Tips
-
-- Use the sample CSVs to demo if live upload fails
-- Pre-run once to cache AI explanations before presenting
-- If HF API is slow, the fallback explanations look professional too
-- Keep the browser tab open during demo (don't refresh mid-demo)
