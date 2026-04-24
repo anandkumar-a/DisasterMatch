@@ -1,0 +1,11 @@
+task_name,required_skills,priority,location
+Emergency Surgery,doctor surgeon,critical,City Hospital
+Supply Convoy,driver logistics,high,North District
+Shelter Education,teacher counselor,medium,Camp Alpha
+Building Rescue,rescue firefighter,critical,Block 7
+Medical Camp,nurse medic,high,South Zone
+Power Restoration,engineer electrician,high,Grid Station
+Food Distribution,driver delivery,medium,Central Hub
+Trauma Counseling,counselor teacher,medium,Refugee Camp
+Water Pipeline Fix,plumber engineer,high,West District
+Search Operation,rescue diver,critical,Flood Zone
